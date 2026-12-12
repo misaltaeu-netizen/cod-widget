@@ -1,0 +1,15 @@
+name: tag-v1
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/tag.yml"]
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git tag v1 || true
+          git push origin v1 || true
